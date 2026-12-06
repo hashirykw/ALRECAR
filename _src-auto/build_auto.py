@@ -63,6 +63,13 @@ PRELOADER = """<div class="preloader" data-preloader aria-hidden="true">
 </div>
 """
 
+THEME = """<div class="theme-dock" role="group" aria-label="Colour theme" data-theme-dock>
+  <span class="theme-dock__thumb" aria-hidden="true"></span>
+  <button type="button" data-theme-set="dark" aria-pressed="true"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span>Dark</span></button>
+  <button type="button" data-theme-set="light" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" stroke="currentColor" stroke-width="1.7"/></svg><span>Light</span></button>
+</div>
+"""
+
 CHAT = """<div class="chat" data-chat>
   <button class="chat__fab" type="button" aria-expanded="false" aria-controls="chat-panel" data-chat-open><span class="chat__pulse" aria-hidden="true"></span><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="chat__fab-label">Ask us</span></button>
   <section class="chat__panel" id="chat-panel" role="dialog" aria-label="Alrecar assistant" hidden data-chat-panel>
@@ -82,10 +89,10 @@ def nav(cur):
   <a class="brand" href="/" aria-label="Alrecar — home"><span class="brand__word">ALRECAR</span><span class="brand__bar" aria-hidden="true"><i></i><i></i></span><span class="brand__sub">Service &amp; Repair</span></a>
   <nav aria-label="Main"><ul class="nav__links">{links}</ul></nav>
   <div class="nav__right">
-    <button class="theme-btn" type="button" data-theme-toggle aria-label="Switch to light theme"><svg class="i-sun" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" stroke="currentColor" stroke-width="1.6"/></svg><svg class="i-moon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
     <a class="btn btn--light nav__cta" href="/contact">Book a visit</a>
     <div class="menu">
       <button class="nav__menu" type="button" aria-expanded="false" aria-controls="menu-panel" aria-label="Open menu" data-menu><span></span></button>
+      <div class="menu__scrim" data-menu-scrim hidden></div>
       <div class="menu__panel" id="menu-panel" data-menu-panel hidden>
         <ul>{menu}</ul>
         <a class="btn btn--red menu__cta" href="/contact">Book a visit {ARROW}</a>
@@ -127,7 +134,7 @@ def footer():
 """
 
 def page(path, title, desc, cur, body, scripts="", extra=""):
-    html = head(title, desc, path, extra) + "<body>\n" + PRELOADER + nav(cur) + '<main id="main">\n' + body + "\n</main>\n" + footer() + CHAT + scripts + "\n</body>\n</html>\n"
+    html = head(title, desc, path, extra) + "<body>\n" + PRELOADER + nav(cur) + '<main id="main">\n' + body + "\n</main>\n" + footer() + THEME + CHAT + scripts + "\n</body>\n</html>\n"
     (OUT / ((path or "index") + ".html")).write_text(html); print("wrote", path or "index", len(html))
 
 def pic(name, alt, cls="", lazy=True, w=1376, h=768):

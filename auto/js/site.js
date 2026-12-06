@@ -29,15 +29,14 @@
     requestAnimationFrame(tick);
   } else if (pre) { pre.remove(); }
 
-  /* ---------- theme ---------- */
-  const themeBtn = $('[data-theme-toggle]');
-  const setThemeLabel = () => themeBtn && themeBtn.setAttribute('aria-label', root.dataset.theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
-  setThemeLabel();
-  if (themeBtn) themeBtn.addEventListener('click', () => {
-    root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
-    store.set('alrecar-theme', root.dataset.theme); setThemeLabel();
+  /* ---------- theme dock ---------- */
+  const dockBtns = $$('[data-theme-set]');
+  const syncDock = () => dockBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.themeSet === (root.dataset.theme || 'dark'))));
+  syncDock();
+  dockBtns.forEach((b) => b.addEventListener('click', () => {
+    root.dataset.theme = b.dataset.themeSet; store.set('alrecar-theme', root.dataset.theme); syncDock();
     document.dispatchEvent(new CustomEvent('alrecar:theme', { detail: root.dataset.theme }));
-  });
+  }));
 
   /* ---------- nav ---------- */
   const nav = $('[data-nav]');
@@ -45,9 +44,9 @@
   onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
 
   /* compact dropdown menu */
-  const menuBtn = $('[data-menu]'), panel = $('[data-menu-panel]');
+  const menuBtn = $('[data-menu]'), panel = $('[data-menu-panel]'), scrim = $('[data-menu-scrim]');
   if (menuBtn && panel) {
-    const set = (o) => { menuBtn.setAttribute('aria-expanded', String(o)); menuBtn.setAttribute('aria-label', o ? 'Close menu' : 'Open menu'); panel.hidden = !o; };
+    const set = (o) => { menuBtn.setAttribute('aria-expanded', String(o)); menuBtn.setAttribute('aria-label', o ? 'Close menu' : 'Open menu'); panel.hidden = !o; if (scrim) scrim.hidden = !o; };
     menuBtn.addEventListener('click', (e) => { e.stopPropagation(); set(panel.hidden); });
     document.addEventListener('click', (e) => { if (!panel.hidden && !panel.contains(e.target)) set(false); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) { set(false); menuBtn.focus(); } });
