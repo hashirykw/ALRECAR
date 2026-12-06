@@ -204,7 +204,7 @@ button { font: inherit; color: inherit; }
 .mega { position: relative; overflow: hidden; padding-block: clamp(4rem, 9vw, 8rem); border-top: var(--rule-soft); }
 .mega__word { font-family: var(--font-display); font-stretch: 125%; font-weight: 900; font-size: var(--text-mega); line-height: 0.8; text-transform: uppercase; color: var(--color-ghost); white-space: nowrap; text-align: center; user-select: none; }
 .mega__img { position: relative; width: min(1100px, 92%); margin: calc(var(--text-mega) * -0.3) auto 0; }
-.mega__img img { width: 100%; height: auto; -webkit-mask-image: radial-gradient(ellipse 60% 70% at 50% 50%, #000 55%, transparent 100%); mask-image: radial-gradient(ellipse 60% 70% at 50% 50%, #000 55%, transparent 100%); }
+.mega__img img { width: 100%; height: auto; -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 28%, #000 78%, transparent 100%), linear-gradient(to right, transparent 0, #000 18%, #000 82%, transparent 100%); -webkit-mask-composite: source-in; mask-image: linear-gradient(to bottom, transparent 0, #000 28%, #000 78%, transparent 100%), linear-gradient(to right, transparent 0, #000 18%, #000 82%, transparent 100%); mask-composite: intersect; }
 .mega__cap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-md); align-items: end; margin-top: var(--space-lg); }
 
 /* showroom */
