@@ -1,0 +1,9 @@
+{
+  "name": "alrecar-site-src",
+  "private": true,
+  "scripts": {
+    "pages": "cd .. && python3 _src/build.py",
+    "js": "esbuild home.js configurator.js --bundle --splitting --format=esm --minify --outdir=../js --chunk-names=chunks/[name]-[hash]"
+  },
+  "devDependencies": { "esbuild": "^0.25.0", "three": "0.187.0" }
+}

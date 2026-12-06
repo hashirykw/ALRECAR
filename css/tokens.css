@@ -1,0 +1,84 @@
+/* Hallmark · genre: atmospheric · macrostructure: Marquee Hero (scroll-built stage) · theme: custom
+ * vibe: "showroom after hours, chrome, signal red, classical" · nav: N5 Floating pill · footer: Ft5 Statement
+ * paper oklch(15% 0.012 25) · accent oklch(57% 0.205 27) signal red · Instrument Serif + Geist + Geist Mono
+ * axes: dark / classical-serif / warm
+ */
+@font-face { font-family: "Instrument Serif"; src: url("../fonts/instrument-serif-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Geist Variable"; src: url("../fonts/geist-var.woff2") format("woff2-variations"), url("../fonts/geist-var.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Geist Mono Variable"; src: url("../fonts/geist-mono-var.woff2") format("woff2-variations"), url("../fonts/geist-mono-var.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+/* metric-matched fallbacks keep the layout still while fonts arrive */
+@font-face { font-family: "Serif Fallback"; src: local("Times New Roman"), local("Georgia"); size-adjust: 92%; ascent-override: 96%; }
+@font-face { font-family: "Sans Fallback"; src: local("Arial"), local("Helvetica"); size-adjust: 104%; ascent-override: 92%; }
+
+:root {
+  color-scheme: dark;
+  /* paper → ink, tinted toward the red anchor */
+  --color-paper:    oklch(15% 0.012 25);
+  --color-paper-2:  oklch(18.5% 0.014 25);
+  --color-paper-3:  oklch(22.5% 0.016 25);
+  --color-rule:     oklch(31% 0.014 25);
+  --color-rule-soft: oklch(25% 0.013 25);
+  --color-neutral:  oklch(63% 0.012 45);
+  --color-muted:    oklch(77% 0.010 60);
+  --color-ink:      oklch(94% 0.012 75);
+  --color-accent:   oklch(57% 0.205 27);
+  --color-accent-hi: oklch(64% 0.200 29);
+  --color-accent-ink: oklch(97% 0.010 60);
+  --color-focus:    oklch(72% 0.170 32);
+  --color-wordmark: oklch(21% 0.020 25);
+  --color-overlay:  oklch(12% 0.012 25 / 0.72);
+  --color-scrim:    oklch(15% 0.012 25 / 0.0);
+  --color-nexlyr:   #01C2F4;
+  --color-nexlyr-ink: #04121a;
+
+  --font-display: "Instrument Serif", "Serif Fallback", Georgia, serif;
+  --font-body: "Geist Variable", "Sans Fallback", system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --text-2xs: 0.6875rem;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.625rem;
+  --text-2xl: clamp(1.9rem, 1.4rem + 1.6vw, 2.6rem);
+  --text-3xl: clamp(2.4rem, 1.6rem + 3vw, 3.75rem);
+  --text-display-s: clamp(2.7rem, 1.5rem + 4.6vw, 5.25rem);
+  --text-display: clamp(3.2rem, 1.6rem + 6.4vw, 7.5rem);
+  --text-mega: clamp(7rem, 2rem + 22vw, 27rem);
+
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2rem;
+  --space-xl: 3rem;
+  --space-2xl: 4.5rem;
+  --space-3xl: 7rem;
+  --space-4xl: 10rem;
+  --gutter: clamp(1.25rem, 0.6rem + 3vw, 3.5rem);
+  --measure: 62ch;
+  --max: 1400px;
+
+  --radius-sm: 6px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+
+  --rule: 1px solid var(--color-rule);
+  --rule-soft: 1px solid var(--color-rule-soft);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-short: 160ms;
+  --dur-med: 320ms;
+  --dur-long: 700ms;
+
+  --z-base: 1;
+  --z-raised: 10;
+  --z-nav: 100;
+  --z-sheet: 200;
+  --z-toast: 300;
+}

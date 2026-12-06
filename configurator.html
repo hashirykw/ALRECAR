@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cart configurator — Alrecar</title>
+<meta name="description" content="Configure a shopping cart in 3D: capacity, plastic colours, coin lock, crate rack and your name on the handle.">
+<link rel="canonical" href="https://alrecar.nexlyr.solutions/configurator">
+<meta name="theme-color" content="#1a1312">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cart configurator — Alrecar">
+<meta property="og:description" content="Configure a shopping cart in 3D: capacity, plastic colours, coin lock, crate rack and your name on the handle.">
+<meta property="og:url" content="https://alrecar.nexlyr.solutions/configurator">
+<meta property="og:image" content="https://alrecar.nexlyr.solutions/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+
+<script defer src="/js/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" data-nav>
+  <a class="brand" href="/" aria-label="Alrecar — home"><span class="brand__word">Alrecar</span><span class="brand__dot" aria-hidden="true"></span><span class="brand__sub">Shopping Solutions</span></a>
+  <nav aria-label="Main"><ul class="nav__links"><li><a href="/range">Range</a></li><li><a href="/configurator" aria-current="page">Configurator</a></li><li><a href="/service">Service</a></li><li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li></ul></nav>
+  <div class="nav__cta">
+    <a class="btn btn--accent btn--quote" href="/contact?topic=quote">Request a quote</a>
+    <button class="nav__menu" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Open menu" data-menu><span></span></button>
+  </div>
+</header>
+<div class="sheet" id="sheet" data-sheet>
+  <ul><li><a href="/range">Range<span class="mono">01</span></a></li><li><a href="/configurator" aria-current="page">Configurator<span class="mono">02</span></a></li><li><a href="/service">Service<span class="mono">03</span></a></li><li><a href="/about">About<span class="mono">04</span></a></li><li><a href="/contact">Contact<span class="mono">05</span></a></li></ul>
+  <a class="btn btn--accent" href="/contact?topic=quote">Request a quote <svg class="arrow" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <p class="mono">Mon – Fri · 08:00 – 17:00 · <a href="tel:+31416283126">+31 416 283 126</a></p>
+</div>
+<main id="main">
+
+<header class="page-head" style="padding-bottom:var(--space-xl)">
+  <div class="wrap">
+    <div class="page-head__inner">
+      <p class="crumb mono"><a href="/">Alrecar</a><span aria-hidden="true">/</span><span>Configurator</span></p>
+      <h1 class="display-s rise">Build your cart.</h1>
+      <p class="lede rise rise-2">Pick the capacity, your colours and what goes on the handle. Drag to turn it. When it looks right, send it to us as a quote request.</p>
+    </div>
+  </div>
+</header>
+<section class="section" style="padding-top:0">
+  <div class="wrap config" data-config>
+    <div class="config__view" data-view>
+      <img src="/img/cart-still.webp" alt="Preview of the shopping cart" width="779" height="863" fetchpriority="high" decoding="async">
+      <canvas data-cart aria-label="3D cart preview. Drag to rotate."></canvas>
+      <div class="config__cap"><strong class="num" data-cap-out>180 L</strong><span class="mono">Basket capacity</span></div>
+      <p class="config__hint mono">Drag to rotate</p>
+    </div>
+    <form class="config__panel" data-config-form>
+      <fieldset class="field">
+        <legend class="mono">Capacity</legend>
+        <div class="seg" role="radiogroup" aria-label="Capacity"><button type="button" role="radio" aria-checked="false" data-cap="100">100 L</button><button type="button" role="radio" aria-checked="false" data-cap="125">125 L</button><button type="button" role="radio" aria-checked="false" data-cap="150">150 L</button><button type="button" role="radio" aria-checked="true" data-cap="180">180 L</button><button type="button" role="radio" aria-checked="false" data-cap="205">205 L</button></div>
+      </fieldset>
+      <fieldset class="field">
+        <legend class="mono">Plastic parts · <span data-colour-out>Signal red</span></legend>
+        <div class="swatches" role="radiogroup" aria-label="Plastic colour"><button class="swatch" type="button" role="radio" aria-checked="true" aria-label="Signal red" data-colour="Signal red" style="--sw:#c21d1f"></button><button class="swatch" type="button" role="radio" aria-checked="false" aria-label="Carbon" data-colour="Carbon" style="--sw:#232120"></button><button class="swatch" type="button" role="radio" aria-checked="false" aria-label="Ivory" data-colour="Ivory" style="--sw:#e9e2d3"></button><button class="swatch" type="button" role="radio" aria-checked="false" aria-label="Harbour blue" data-colour="Harbour blue" style="--sw:#1f4f8f"></button><button class="swatch" type="button" role="radio" aria-checked="false" aria-label="Forest" data-colour="Forest" style="--sw:#1f5a3a"></button><button class="swatch" type="button" role="radio" aria-checked="false" aria-label="Amber" data-colour="Amber" style="--sw:#e3a21a"></button></div>
+      </fieldset>
+      <div class="field">
+        <label class="mono" for="handle-text">On the handle</label>
+        <input class="input" id="handle-text" name="handle" maxlength="16" value="ALRECAR" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="field" style="gap:0">
+        <label class="toggle"><span>Coin lock<small>Built into the handle</small></span><input type="checkbox" checked data-lock><span class="switch" aria-hidden="true"></span></label>
+        <label class="toggle"><span>Crate rack<small>Fitted on the lower tray</small></span><input type="checkbox" data-rack><span class="switch" aria-hidden="true"></span></label>
+      </div>
+      <div class="summary">
+        <dl data-summary></dl>
+        <a class="btn btn--accent" href="/contact?topic=quote" data-send>Request this cart <svg class="arrow" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <p class="note">Colours shown are close to real; exact plastics are confirmed with your quote.</p>
+      </div>
+    </form>
+  </div>
+</section>
+<section class="section section--tight section--rule">
+  <div class="wrap split">
+    <h2 class="h3">Prefer a used cart?</h2>
+    <p class="body">We keep a large stock of used carts from several brands, 130 to 210 litres. Each one is inspected, repaired, steam-cleaned and fitted with plastics in your corporate colours before it leaves the warehouse.</p>
+  </div>
+</section>
+<section class="closer">
+  <div class="wrap">
+    <h2 class="closer__title">Talk to the people who keep carts rolling.</h2>
+    <div class="closer__row">
+      <a class="closer__phone num" href="tel:+31416283126">+31 416 283 126</a>
+      <a class="btn btn--accent" href="/contact?topic=quote">Request a quote <svg class="arrow" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="link" href="mailto:info@alrecar.nl">info@alrecar.nl</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot__statement">Reliable solutions for comfortable shopping.</p>
+    <div class="foot__grid">
+      <div>
+        <h3>Head office &amp; sales</h3>
+        <address>Alrecar B.V.<br>Nies van der Schansstraat 10<br>5161 CE Sprang-Capelle, NL</address>
+      </div>
+      <div>
+        <h3>Service &amp; repair workshop</h3>
+        <address>Service &amp; Repair Europe B.V.<br>Rijnstraat 45<br>4191 CK Geldermalsen, NL</address>
+      </div>
+      <div>
+        <h3>Talk to us</h3>
+        <div class="foot__nav">
+          <a class="link" href="tel:+31416283126">+31 416 283 126</a>
+          <a class="link" href="mailto:info@alrecar.nl">info@alrecar.nl</a>
+          <span>Mon – Fri · 08:00 – 17:00</span>
+          <a href="https://www.alrecarshop.nl/" rel="noopener">Parts webshop ↗</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot__base">
+      <p class="mono">© <span data-year>2026</span> Alrecar B.V. · KvK 18063191</p>
+      <a class="nexlyr" href="https://nexlyr.solutions" rel="noopener" aria-label="Website by Nexlyr Solutions">
+        <img src="/img/nexlyr-logo.svg" alt="" width="22" height="35" loading="lazy">
+        <span class="nexlyr__txt"><span>Website by</span><strong>Nexlyr Solutions</strong></span>
+        <span class="nexlyr__btn">Connect</span>
+      </a>
+    </div>
+  </div>
+</footer>
+<script type="module" src="/js/configurator.js"></script>
+</body>
+</html>
