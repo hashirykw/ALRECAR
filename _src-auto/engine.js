@@ -178,14 +178,14 @@ function ringTexture(text) {
   const c = document.createElement('canvas'); c.width = c.height = 2048;
   const x = c.getContext('2d'); const cx = 1024, cy = 1024;
   x.clearRect(0, 0, 2048, 2048);
-  x.strokeStyle = 'rgba(255,255,255,0.08)'; x.lineWidth = 3;
+  x.strokeStyle = 'rgba(150,154,160,0.28)'; x.lineWidth = 3;
   x.beginPath(); x.arc(cx, cy, 980, 0, Math.PI * 2); x.stroke();
   x.beginPath(); x.arc(cx, cy, 860, 0, Math.PI * 2); x.stroke();
   x.strokeStyle = '#c8241f'; x.lineWidth = 7;
   x.beginPath(); x.arc(cx, cy, 980, -0.25, 0.55); x.stroke();
-  x.strokeStyle = 'rgba(236,238,240,0.7)';
+  x.strokeStyle = 'rgba(150,154,160,0.85)';
   x.beginPath(); x.arc(cx, cy, 980, Math.PI - 0.3, Math.PI + 0.35); x.stroke();
-  x.fillStyle = 'rgba(236,236,236,0.55)';
+  x.fillStyle = 'rgba(150,154,160,0.85)';
   x.font = '600 46px "Geist Variable", system-ui, sans-serif';
   const chars = text.split('');
   const step = (Math.PI * 2) / chars.length;
@@ -322,7 +322,9 @@ export function mountEngine(canvas, opts = {}) {
     camera.position.set(target.x + rad * Math.cos(el) * Math.sin(az), target.y + rad * Math.sin(el), target.z + rad * Math.cos(el) * Math.cos(az));
     camera.lookAt(target);
     renderer.render(scene, camera);
+    if (!announced) { announced = true; document.dispatchEvent(new CustomEvent('alrecar:scene-ready')); }
   }
+  let announced = false;
   resize();
   requestAnimationFrame(frame);
 

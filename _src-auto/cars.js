@@ -32,7 +32,8 @@ export function mountShowroom(canvas, cars, opts = {}) {
   const turntable = new THREE.Group(); scene.add(turntable);
   const camera = new THREE.PerspectiveCamera(26, 1, 0.1, 100);
   const target = new THREE.Vector3(0, 0.62, 0);
-  const view = { az: 0.85, el: 0.2, radius: 9.2 };
+  const view = { az: 0.85, el: 0.3, radius: 9.2 };
+  let fitRadius = 9.2, rotation = 0;
 
   const loader = new GLTFLoader(); loader.setMeshoptDecoder(MeshoptDecoder);
   const cache = new Map();
@@ -92,7 +93,12 @@ export function mountShowroom(canvas, cars, opts = {}) {
   function resize() {
     const w = canvas.clientWidth || 1, h = canvas.clientHeight || 1;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75)); renderer.setSize(w, h, false);
-    camera.aspect = w / h; camera.fov = camera.aspect < 0.9 ? 40 : 26; camera.updateProjectionMatrix();
+    camera.aspect = w / h; camera.fov = camera.aspect < 0.9 ? 34 : 26; camera.updateProjectionMatrix();
+    // fit the whole car (≈4.6 m incl. margin) inside the narrower of the two view angles
+    const vHalf = THREE.MathUtils.degToRad(camera.fov / 2);
+    const hHalf = Math.atan(Math.tan(vHalf) * camera.aspect);
+    fitRadius = Math.max(7.6, (camera.aspect < 0.9 ? 2.75 : 2.4) / Math.tan(Math.min(vHalf * 1.25, hHalf)));
+    view.el = camera.aspect < 0.9 ? 0.5 : 0.3;
   }
   new ResizeObserver(resize).observe(canvas);
 
@@ -107,20 +113,21 @@ export function mountShowroom(canvas, cars, opts = {}) {
   let visible = false, last = performance.now(), started = false;
   new IntersectionObserver(([e]) => {
     visible = e.isIntersecting;
-    if (visible && !started) { started = true; show(0).catch(() => canvas.dispatchEvent(new CustomEvent('showroom-error'))); }
+    if (visible && !started) { started = true; if (pending === null) show(0).catch(() => canvas.dispatchEvent(new CustomEvent('showroom-error'))); }
   }, { rootMargin: '300px' }).observe(canvas);
 
   function frame(now) {
     requestAnimationFrame(frame);
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
     if (!visible || document.hidden) return;
-    if (!reduced && !dragging && now - idle > 1500) spin += dt * 0.22;
-    turntable.rotation.y = spin + dragOff;
+    if (!opts.controlled && !reduced && !dragging && now - idle > 1500) spin += dt * 0.22;
+    turntable.rotation.y += ((opts.controlled ? rotation : spin) + dragOff - turntable.rotation.y) * Math.min(1, dt * 8);
     if (current && fade < 1) { fade = Math.min(1, fade + dt * 2.5); setOpacity(current, fade); }
+    view.radius += (fitRadius - view.radius) * Math.min(1, dt * 6);
     camera.position.set(target.x + view.radius * Math.cos(view.el) * Math.sin(view.az), target.y + view.radius * Math.sin(view.el), target.z + view.radius * Math.cos(view.el) * Math.cos(view.az));
     camera.lookAt(target);
     renderer.render(scene, camera);
   }
   resize(); requestAnimationFrame(frame);
-  return { show, next: () => show(((pending ?? currentIdx) + 1) % cars.length), prev: () => show(((pending ?? currentIdx) - 1 + cars.length) % cars.length), view };
+  return { setRotation: (r) => { rotation = r; }, current: () => (pending ?? currentIdx), show, next: () => show(((pending ?? currentIdx) + 1) % cars.length), prev: () => show(((pending ?? currentIdx) - 1 + cars.length) % cars.length), view };
 }

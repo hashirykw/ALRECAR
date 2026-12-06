@@ -26,10 +26,13 @@ SERVICES = [
 
 CARD = ["Servicing", "Diagnostics", "Engine repair", "Machine work", "Brakes", "Tyres &amp; wheels"]
 
+OG = {"": "home", "services": "services", "engine-lab": "engine-lab", "workshop": "workshop", "about": "about", "contact": "contact"}
+
 def head(title, desc, path, extra=""):
     url = SITE + ("/" + path if path else "/")
+    og = f"{SITE}/img/og/og-{OG.get(path, 'home')}.jpg"
     return f"""<!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -37,8 +40,11 @@ def head(title, desc, path, extra=""):
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{url}">
 <meta name="theme-color" content="#0f1114">
-<meta property="og:type" content="website"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">
-<meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/img/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<script>try{{var t=localStorage.getItem('alrecar-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;if(sessionStorage.getItem('alrecar-loaded'))document.documentElement.classList.add('no-preload');}}catch(e){{}}</script>
+<meta property="og:type" content="website"><meta property="og:site_name" content="Alrecar Service &amp; Repair">
+<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{url}">
+<meta property="og:image" content="{og}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{title}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{title}"><meta name="twitter:description" content="{desc}"><meta name="twitter:image" content="{og}">
 <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin>
@@ -48,23 +54,46 @@ def head(title, desc, path, extra=""):
 </head>
 """
 
+PRELOADER = """<div class="preloader" data-preloader aria-hidden="true">
+  <div class="preloader__inner">
+    <span class="preloader__word">ALRECAR</span>
+    <span class="preloader__bar"><i data-preload-bar></i></span>
+    <span class="preloader__meta"><span class="mono">Service &amp; Repair · Geldermalsen</span><span class="mono num" data-preload-num>00</span></span>
+  </div>
+</div>
+"""
+
+CHAT = """<div class="chat" data-chat>
+  <button class="chat__fab" type="button" aria-expanded="false" aria-controls="chat-panel" data-chat-open><span class="chat__pulse" aria-hidden="true"></span><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="chat__fab-label">Ask us</span></button>
+  <section class="chat__panel" id="chat-panel" role="dialog" aria-label="Alrecar assistant" hidden data-chat-panel>
+    <header class="chat__head"><div><strong>Alrecar assistant</strong><span class="mono">Automatic answers · a person replies by phone</span></div><button class="chat__x" type="button" aria-label="Close chat" data-chat-close>×</button></header>
+    <div class="chat__log" data-chat-log aria-live="polite"></div>
+    <div class="chat__chips" data-chat-chips></div>
+    <form class="chat__form" data-chat-form><label class="sr-only" for="chat-in">Your question</label><input id="chat-in" class="chat__in" autocomplete="off" placeholder="Ask about booking, hours, repairs…" maxlength="300"><button class="chat__send" type="submit" aria-label="Send">↗</button></form>
+  </section>
+</div>
+"""
+
 def nav(cur):
     links = "".join(f'<li><a href="/{s}"{" aria-current=\"page\"" if s == cur else ""}>{l}{t}</a></li>' for s, l, t in NAV)
-    sheet = "".join(f'<li><a href="/{s}">{l}<span class="mono">0{i+1}</span></a></li>' for i, (s, l, t) in enumerate(NAV))
+    menu = "".join(f'<li><a href="/{s}"{" aria-current=\"page\"" if s == cur else ""}><span>{l}</span><span class="mono">0{i+1}</span></a></li>' for i, (s, l, t) in enumerate(NAV))
     return f"""<a class="skip" href="#main">Skip to content</a>
 <header class="nav" data-nav>
   <a class="brand" href="/" aria-label="Alrecar — home"><span class="brand__word">ALRECAR</span><span class="brand__bar" aria-hidden="true"><i></i><i></i></span><span class="brand__sub">Service &amp; Repair</span></a>
   <nav aria-label="Main"><ul class="nav__links">{links}</ul></nav>
   <div class="nav__right">
-    <a class="btn btn--light" href="/contact">Book a visit</a>
-    <button class="nav__menu" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Open menu" data-menu><span></span></button>
+    <button class="theme-btn" type="button" data-theme-toggle aria-label="Switch to light theme"><svg class="i-sun" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" stroke="currentColor" stroke-width="1.6"/></svg><svg class="i-moon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+    <a class="btn btn--light nav__cta" href="/contact">Book a visit</a>
+    <div class="menu">
+      <button class="nav__menu" type="button" aria-expanded="false" aria-controls="menu-panel" aria-label="Open menu" data-menu><span></span></button>
+      <div class="menu__panel" id="menu-panel" data-menu-panel hidden>
+        <ul>{menu}</ul>
+        <a class="btn btn--red menu__cta" href="/contact">Book a visit {ARROW}</a>
+        <p class="mono menu__foot"><a href="{PHONE_HREF}">{PHONE}</a></p>
+      </div>
+    </div>
   </div>
 </header>
-<div class="sheet" id="sheet" data-sheet>
-  <ul>{sheet}</ul>
-  <a class="btn btn--red" href="/contact">Book a visit {ARROW}</a>
-  <p class="mono"><a href="{PHONE_HREF}">{PHONE}</a> · {ADDR}</p>
-</div>
 """
 
 def footer():
@@ -97,8 +126,8 @@ def footer():
 </footer>
 """
 
-def page(path, title, desc, cur, body, scripts=""):
-    html = head(title, desc, path) + "<body>\n" + nav(cur) + '<main id="main">\n' + body + "\n</main>\n" + footer() + scripts + "\n</body>\n</html>\n"
+def page(path, title, desc, cur, body, scripts="", extra=""):
+    html = head(title, desc, path, extra) + "<body>\n" + PRELOADER + nav(cur) + '<main id="main">\n' + body + "\n</main>\n" + footer() + CHAT + scripts + "\n</body>\n</html>\n"
     (OUT / ((path or "index") + ".html")).write_text(html); print("wrote", path or "index", len(html))
 
 def pic(name, alt, cls="", lazy=True, w=1376, h=768):
@@ -106,7 +135,7 @@ def pic(name, alt, cls="", lazy=True, w=1376, h=768):
 
 def closer(title="Book your car in."):
     return f"""<section class="closer"><div class="wrap">
-  <h2 class="wide display-s">{title}</h2>
+  <h2 class="wide closer__title">{title}</h2>
   <div class="closer__row"><a class="closer__phone num" href="{PHONE_HREF}">{PHONE}</a><a class="btn btn--red" href="/contact">Book a visit {ARROW}</a><a class="link" href="mailto:{EMAIL}">{EMAIL}</a></div>
 </div></section>"""
 
@@ -189,17 +218,19 @@ def home():
   </div>
 </section>
 
-<section class="section section--rule showroom" aria-labelledby="sr-title">
-  <div class="wrap">
-    <div class="head head--split"><h2 class="h2" id="sr-title">In the workshop</h2><p class="body">Drag to turn. Every finish here is matte or satin: graphite, titanium and black.</p></div>
-    <div class="showroom__view" data-showroom>
-      <span class="showroom__n num" data-sr-n aria-hidden="true">01</span>
-      <div class="showroom__label"><strong data-sr-name>Sports coupé</strong><span class="swatchline mono"><i data-sr-sw style="--sw:#3b3e43"></i><span data-sr-finish>Matte graphite</span></span></div>
-      <canvas data-cars aria-label="3D car on a turntable. Drag to rotate."></canvas>
-      <p class="showroom__loading mono" data-sr-loading>Loading the car…</p>
+<section class="showroom" aria-labelledby="sr-title" data-sr-section>
+  <div class="showroom__sticky">
+    <div class="wrap">
+      <div class="head head--split showroom__head"><h2 class="h2" id="sr-title">In the workshop</h2><p class="body">Keep scrolling to bring the next car onto the turntable. Every finish here is matte or satin.</p></div>
+      <div class="showroom__view" data-showroom>
+        <span class="showroom__n num" data-sr-n aria-hidden="true">01</span>
+        <div class="showroom__label glass"><strong data-sr-name>Sports coupé</strong><span class="swatchline mono"><i data-sr-sw style="--sw:#3b3e43"></i><span data-sr-finish>Matte graphite</span></span></div>
+        <canvas data-cars aria-label="3D car on a turntable. Scroll to change car, drag to rotate."></canvas>
+        <p class="showroom__loading mono" data-sr-loading>Loading the car…</p>
+      </div>
+      <div class="ctrl"><div class="dashes" data-sr-dashes aria-hidden="true"><span class="is-on"></span><span></span><span></span></div>
+        <div class="btns"><button class="icon-btn" type="button" data-sr-prev aria-label="Previous car">{ARROW_L}</button><button class="icon-btn" type="button" data-sr-next aria-label="Next car">{ARROW.replace('class="arrow" ', '')}</button></div></div>
     </div>
-    <div class="ctrl"><div class="dashes" data-sr-dashes aria-hidden="true"><span class="is-on"></span><span></span><span></span></div>
-      <div class="btns"><button class="icon-btn" type="button" data-sr-prev aria-label="Previous car">{ARROW_L}</button><button class="icon-btn" type="button" data-sr-next aria-label="Next car">{ARROW.replace('class="arrow" ', '')}</button></div></div>
   </div>
 </section>
 
@@ -212,7 +243,7 @@ def home():
 </section>
 """ + closer()
     page("", "Alrecar — Car service, repair & machine work · Geldermalsen", "Car servicing, diagnostics, engine repair and machine work at Rijnstraat 45, Geldermalsen. Call +31 416 283 126.", "", body,
-         scripts='<script type="module" src="/js/home.js"></script>')
+         scripts='<script type="module" src="/js/home.js"></script>', extra='<link rel="modulepreload" href="/js/home.js">')
 
 # ---------------------------------------------------------------- services
 def services():
@@ -282,7 +313,7 @@ def engine_lab():
 </div></section>
 """ + closer("Engine not running right?")
     page("engine-lab", "Engine lab — take a V8 apart in 3D · Alrecar", "Interactive 3D V8 engine: hover, rotate and explode it into parts. Engine repair and rebuilds in Geldermalsen.", "engine-lab", body,
-         scripts='<script type="module" src="/js/lab.js"></script>')
+         scripts='<script type="module" src="/js/lab.js"></script>', extra='<link rel="modulepreload" href="/js/lab.js">')
 
 # ---------------------------------------------------------------- workshop
 def workshop():
