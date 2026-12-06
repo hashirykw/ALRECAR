@@ -24,7 +24,7 @@ export function mountShowroom(canvas, cars, opts = {}) {
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
   scene.environmentIntensity = 0.75;
   const key = new THREE.DirectionalLight(0xffffff, 1.8); key.position.set(-3, 5, 4); scene.add(key);
-  const rim = new THREE.DirectionalLight(0xff2a1f, 2.2); rim.position.set(4, 2, -4); scene.add(rim);
+  const rim = new THREE.DirectionalLight(0xffe2d6, 1.4); rim.position.set(4, 2, -4); scene.add(rim);
 
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(7.5, 7.5), new THREE.MeshBasicMaterial({ map: floorTexture(), transparent: true, depthWrite: false }));
   floor.rotation.x = -Math.PI / 2; floor.position.y = 0.001; scene.add(floor);
@@ -73,21 +73,23 @@ export function mountShowroom(canvas, cars, opts = {}) {
     if (cache.has(car.src)) return Promise.resolve(cache.get(car.src));
     return new Promise((res, rej) => loader.load(car.src, (g) => { const w = prepare(g, car); cache.set(car.src, w); res(w); }, undefined, rej));
   }
+  let seq = 0;
   async function show(i) {
-    pending = i;
+    pending = i; const token = ++seq;
     const w = await load(i);
-    if (pending !== i) return;
-    if (current && current !== w) {
-      const old = current;
-      // quick fade-out of the previous car
+    if (token !== seq) return;                       // a newer request won
+    const olds = turntable.children.filter((c) => c !== w);
+    if (olds.length) {
       const t0 = performance.now();
-      await new Promise((r) => { const step = () => { const k = Math.min(1, (performance.now() - t0) / 220); setOpacity(old, 1 - k); if (k < 1) requestAnimationFrame(step); else r(); }; step(); });
-      turntable.remove(old);
+      await new Promise((r) => { const step = () => { const k = Math.min(1, (performance.now() - t0) / 200); olds.forEach((o) => setOpacity(o, 1 - k)); if (k < 1) requestAnimationFrame(step); else r(); }; step(); });
     }
-    current = w; currentIdx = i; setOpacity(w, 0); turntable.add(w); fade = 0;
+    // whatever happened meanwhile, never leave more than one car on the turntable
+    turntable.children.filter((c) => c !== w).forEach((o) => { turntable.remove(o); setOpacity(o, 1); });
+    if (token !== seq) return;
+    if (w.parent !== turntable) { setOpacity(w, 0); turntable.add(w); fade = 0; }
+    current = w; currentIdx = i;
     if (opts.onChange) opts.onChange(i);
-    // warm the next model in the background
-    const n = (i + 1) % cars.length; if (!cache.has(cars[n].src)) setTimeout(() => load(n).catch(() => {}), 800);
+    const n = (i + 1) % cars.length; if (!cache.has(cars[n].src)) setTimeout(() => load(n).catch(() => {}), 600);
   }
 
   function resize() {
